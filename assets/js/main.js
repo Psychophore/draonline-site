@@ -357,7 +357,7 @@
           el('span', { class: `badge ${formatClass(item.format)}`.trim() }, [meetingFormat(item)])
         ]),
         address ? el('p', {}, [el('strong', {}, ['Адрес: ']), address]) : null,
-        mapLink ? el('p', {}, [el('a', mapLink, ['Открыть в Яндекс Картах'])]) : null,
+        mapLink ? el('p', {}, [el('a', mapLink, [text(item.mapLabel, 'Открыть в Яндекс Картах')])]) : null,
         item.note ? meetingNote(item.note) : null
       ])
     ]);
