@@ -194,8 +194,19 @@ content:
             - { name: telegram, label: Telegram }
             - { name: vk, label: VK }
             - { name: max, label: MAX }
-      - { name: note, label: Примечание, type: text, required: false }
+      - name: note
+        label: Примечание
+        type: rich-text
+        required: false
+        options:
+          format: html
+          media: false
       - { name: mapQuery, label: Адрес для карты, type: string, required: false }
+      - name: mapUrl
+        label: Ссылка на карту
+        type: string
+        required: false
+        description: Если поле пустое, ссылка создаётся по адресу для карты.
 
   - name: groups
     label: Группы

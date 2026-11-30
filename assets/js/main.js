@@ -316,11 +316,37 @@
     return MEETING_FORMATS.get(item.format) || text(item.formatLabel || item.format, 'Формат не указан');
   }
 
+  function meetingNote(value) {
+    const holder = el('div', { class: 'meeting-note' });
+    const template = document.createElement('template');
+    template.innerHTML = text(value);
+    const allowedTags = new Set(['P', 'BR', 'STRONG', 'B', 'EM', 'I', 'S', 'U', 'UL', 'OL', 'LI', 'BLOCKQUOTE', 'H1', 'H2', 'H3', 'H4', 'H5', 'H6', 'HR', 'PRE', 'CODE']);
+    const droppedTags = new Set(['SCRIPT', 'STYLE', 'IFRAME', 'OBJECT', 'EMBED', 'SVG', 'MATH', 'FORM', 'INPUT', 'BUTTON', 'IMG']);
+
+    function appendContent(source, target) {
+      source.childNodes.forEach(node => {
+        if (node.nodeType === Node.TEXT_NODE) {
+          target.append(document.createTextNode(node.textContent));
+          return;
+        }
+        if (node.nodeType !== Node.ELEMENT_NODE || droppedTags.has(node.tagName)) return;
+        const attrs = node.tagName === 'A' ? linkAttrs(node.getAttribute('href')) : null;
+        const output = attrs ? el('a', attrs) : allowedTags.has(node.tagName) ? el(node.tagName.toLowerCase()) : null;
+        appendContent(node, output || target);
+        if (output) target.append(output);
+      });
+    }
+
+    appendContent(template.content, holder);
+    return holder;
+  }
+
   function scheduleCard(item) {
     const hasPhysicalLocation = ['offline', 'hybrid'].includes(item.format) && item.address;
     const address = hasPhysicalLocation ? [item.address, item.room].filter(Boolean).join(', ') : '';
     const mapQuery = address ? encodeURIComponent(item.mapQuery || item.address) : '';
-    const mapLink = mapQuery ? linkAttrs(`https://yandex.ru/maps/?text=${mapQuery}&z=16`) : null;
+    const mapUrl = item.mapUrl || (mapQuery ? `https://yandex.ru/maps/?text=${mapQuery}&z=16` : '');
+    const mapLink = hasPhysicalLocation ? linkAttrs(mapUrl) : null;
 
     return el('article', { class: 'meeting-card' }, [
       el('div', { class: 'meeting-time' }, [text(item.time, '—')]),
@@ -332,7 +358,7 @@
         ]),
         address ? el('p', {}, [el('strong', {}, ['Адрес: ']), address]) : null,
         mapLink ? el('p', {}, [el('a', mapLink, ['Открыть в Яндекс Картах'])]) : null,
-        item.note ? el('p', {}, [item.note]) : null
+        item.note ? meetingNote(item.note) : null
       ])
     ]);
   }
