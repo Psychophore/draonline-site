@@ -209,6 +209,7 @@ content:
         required: false
         description: Если поле пустое, ссылка создаётся по адресу для карты.
       - { name: mapLabel, label: Текст ссылки на карту, type: string, required: false }
+      - { name: warning, label: Красное предупреждение, type: text, required: false }
 
   - name: groups
     label: Группы
