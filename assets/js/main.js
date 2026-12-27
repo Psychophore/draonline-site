@@ -358,6 +358,7 @@
         ]),
         address ? el('p', {}, [el('strong', {}, ['Адрес: ']), address]) : null,
         mapLink ? el('p', {}, [el('a', mapLink, [text(item.mapLabel, 'Открыть в Яндекс Картах')])]) : null,
+        text(item.warning).trim() ? el('p', { class: 'meeting-warning' }, [item.warning]) : null,
         item.note ? meetingNote(item.note) : null
       ])
     ]);
