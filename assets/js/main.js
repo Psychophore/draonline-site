@@ -821,6 +821,8 @@
       const announcementText = text(data.announcement?.text).trim();
       if (announcement && data.announcement?.enabled === true && announcementText) {
         announcement.append(el('p', {}, [announcementText]));
+        const warning = text(data.announcement?.warning).trim();
+        if (warning) announcement.append(el('p', { class: 'announcement-warning' }, [warning]));
         announcement.hidden = false;
       }
 

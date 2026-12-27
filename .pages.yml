@@ -74,6 +74,7 @@ content:
             fields:
               - { name: enabled, label: Показывать анонс, type: boolean, default: false }
               - { name: text, label: Текст анонса, type: text, required: false }
+              - { name: warning, label: Красная строка под анонсом, type: text, required: false }
           - name: primaryButtons
             label: Кнопки главного экрана
             type: object

@@ -132,6 +132,7 @@ main {
 .section-card.notice { border-left: 10px solid var(--orange); }
 .section-card.home-announcement { padding: 14px 20px; }
 .home-announcement p { margin: 0; }
+.home-announcement .announcement-warning { margin-top: 10px; color: #b91c1c; font-weight: 700; }
 
 .hero-grid {
   display: grid;
