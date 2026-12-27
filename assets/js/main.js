@@ -42,7 +42,7 @@
     contactLinks: '[data-contact-links]'
   };
 
-  async function loadJson(file, options) {
+  async function loadJson(file, options = { cache: 'no-cache' }) {
     if (jsonCache.has(file)) return jsonCache.get(file);
 
     const response = await fetch(DATA_BASE + file, options);
